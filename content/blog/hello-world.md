@@ -38,8 +38,8 @@ fn main() {
 ```
 
 ```js
-const greet = name => `Hello, ${name}!`;
-console.log(greet('Tailwind'));
+const greet = (name) => `Hello, ${name}!`;
+console.log(greet("Tailwind"));
 ```
 
 ## Next Steps

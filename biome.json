@@ -17,7 +17,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"preset": "recommended"
 		}
 	},
 	"css": {
@@ -42,7 +42,7 @@
 		}
 	},
 	"files": {
-		"includes": ["**", "!public/", "!static/tailwind.css", "!templates/"]
+		"includes": ["**", "!public", "!static/tailwind.css", "!templates"]
 	},
 	"overrides": [
 		{

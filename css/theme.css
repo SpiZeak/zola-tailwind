@@ -1,13 +1,13 @@
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-	--font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 
 	/* Reset all colors to their initial values for the current theme */
 	--color-*: initial;
 
 	/* --- Warm Charcoal (Neutral) --- */
-	--color-warm-charcoal-50:  #f2f2f2;
+	--color-warm-charcoal-50: #f2f2f2;
 	--color-warm-charcoal-100: #e6e6e6;
 	--color-warm-charcoal-200: #cccccc;
 	--color-warm-charcoal-300: #b3b3b3;
@@ -21,7 +21,7 @@
 	--color-warm-charcoal: var(--color-warm-charcoal-700);
 
 	/* --- Pumpkin (Accent) --- */
-	--color-pumpkin-50:  #fff7ed;
+	--color-pumpkin-50: #fff7ed;
 	--color-pumpkin-100: #ffedd5;
 	--color-pumpkin-200: #fed7aa;
 	--color-pumpkin-300: #fdba74;
@@ -35,7 +35,7 @@
 	--color-pumpkin: var(--color-pumpkin-500);
 
 	/* --- Emerald (Success) --- */
-	--color-emerald-50:  #ecfdf5;
+	--color-emerald-50: #ecfdf5;
 	--color-emerald-100: #d1fae5;
 	--color-emerald-200: #a7f3d0;
 	--color-emerald-300: #6ee7b7;
@@ -49,7 +49,7 @@
 	--color-emerald: var(--color-emerald-500);
 
 	/* --- Crimson (Danger) --- */
-	--color-crimson-50:  #fef2f2;
+	--color-crimson-50: #fef2f2;
 	--color-crimson-100: #fee2e2;
 	--color-crimson-200: #fecaca;
 	--color-crimson-300: #fca5a5;
@@ -63,7 +63,7 @@
 	--color-crimson: var(--color-crimson-500);
 
 	/* --- Seasalt (Neutrals/Backgrounds) --- */
-	--color-seasalt-50:  #f9fafb; /* Original Base */
+	--color-seasalt-50: #f9fafb; /* Original Base */
 	--color-seasalt-100: #f3f4f6;
 	--color-seasalt-200: #e5e7eb;
 	--color-seasalt-300: #d1d5db;

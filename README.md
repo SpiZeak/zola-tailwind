@@ -6,7 +6,7 @@ A minimal, production-ready boilerplate for building static sites with [Zola](ht
 
 ## Features
 
-- **[Zola](https://www.getzola.org/) v0.22.1** — single-binary static site generator written in Rust
+- **[Zola](https://www.getzola.org/) v0.23.6** — single-binary static site generator written in Rust
 - **[Tailwind CSS v4](https://tailwindcss.com/)** — utility-first CSS with automatic content scanning
 - **Docker Compose** — zero local toolchain setup; one command to start
 - **Blog section** — with date sorting, pagination, and tag taxonomies
@@ -180,32 +180,35 @@ Add custom component or utility styles using standard CSS layers:
 
 ```css
 @layer components {
-  .btn {
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-  }
-  .btn-primary {
-    background-color: #2563eb;
-    color: #fff;
-  }
+	.btn {
+		padding: 0.5rem 1rem;
+		border-radius: 0.5rem;
+		font-weight: 600;
+	}
+	.btn-primary {
+		background-color: #2563eb;
+		color: #fff;
+	}
 }
 ```
 
 ### Adding Tailwind Plugins
 
 1. Add the package in `docker/tailwind/Dockerfile`:
-   ```dockerfile
-   RUN bun add @tailwindcss/typography
-   ```
+
+    ```dockerfile
+    RUN bun add @tailwindcss/typography
+    ```
 2. Import it in `css/tailwind.css`:
-   ```css
-   @plugin "@tailwindcss/typography";
-   ```
+
+    ```css
+    @plugin "@tailwindcss/typography";
+    ```
 3. Rebuild the container:
-   ```bash
-   docker compose build tailwind && docker compose up
-   ```
+
+    ```bash
+    docker compose build tailwind && docker compose up
+    ```
 
 ## Building for Production
 

@@ -13,13 +13,13 @@ This post walks through the main ways to make this boilerplate your own.
 
 Open `zola.toml` and update the three most important settings:
 
-| Setting       | Purpose                                                   |
-| ------------- | --------------------------------------------------------- |
-| `base_url`    | The production URL of your site                           |
-| `title`       | Site name, available in templates as `{{ config.title }}` |
-| `description` | Short description used in meta tags                       |
+| Setting       | Purpose                                                                        |
+| ------------- | ------------------------------------------------------------------------------ |
+| `base_url`    | The production URL of your site                                                |
+| `title`       | Site name, available in templates as `{% raw %}{{ config.title }}{% endraw %}` |
+| `description` | Short description used in meta tags                                            |
 
-Any key under `[extra]` is accessible in templates via `{{ config.extra.key_name }}`.
+Any key under `[extra]` is accessible in templates via `{% raw %}{{ config.extra.key_name }}{% endraw %}`.
 
 ## 2. Adding Pages
 
@@ -67,7 +67,7 @@ Templates live in `templates/` and use [Tera](https://keats.github.io/tera/docs/
 | `page.html`    | All individual pages and blog posts |
 | `section.html` | Section index pages (e.g. `/blog/`) |
 
-All content templates extend `base.html` and override the `{% block content %}` block.
+All content templates extend `base.html` and override the `{% raw %}{% block content %}{% endraw %}` block.
 
 ### Section-specific templates
 
@@ -81,19 +81,19 @@ Add custom component styles using `@layer components`:
 
 ```css
 @layer components {
-  .btn {
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-weight: 600;
-    transition: background-color 0.15s;
-  }
-  .btn-primary {
-    background-color: #2563eb;
-    color: #fff;
-  }
-  .btn-primary:hover {
-    background-color: #1d4ed8;
-  }
+	.btn {
+		padding: 0.5rem 1rem;
+		border-radius: 0.5rem;
+		font-weight: 600;
+		transition: background-color 0.15s;
+	}
+	.btn-primary {
+		background-color: #2563eb;
+		color: #fff;
+	}
+	.btn-primary:hover {
+		background-color: #1d4ed8;
+	}
 }
 ```
 
@@ -104,18 +104,21 @@ Because Tailwind v4 scans your templates automatically, any utility class used i
 The Tailwind CLI is installed via Bun in `docker/tailwind/Dockerfile`. To add a plugin (e.g. `@tailwindcss/typography`):
 
 1. Open `docker/tailwind/Dockerfile` and add:
-   ```dockerfile
-   RUN bun add @tailwindcss/typography
-   ```
+
+    ```dockerfile
+    RUN bun add @tailwindcss/typography
+    ```
 2. Import it in `css/tailwind.css`:
-   ```css
-   @plugin "@tailwindcss/typography";
-   ```
+
+    ```css
+    @plugin "@tailwindcss/typography";
+    ```
 3. Rebuild the container:
-   ```bash
-   docker compose build tailwind
-   docker compose up
-   ```
+
+    ```bash
+    docker compose build tailwind
+    docker compose up
+    ```
 
 ---
 

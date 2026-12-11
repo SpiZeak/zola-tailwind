@@ -1,7 +1,7 @@
-FROM oven/bun:alpine
+FROM oven/bun:1.4.5-alpine
 
 WORKDIR /app
-RUN bun add @tailwindcss/cli
+RUN bun add @tailwindcss/cli@4.3.5
 
 ENV NODE_PATH=/app/node_modules
 
